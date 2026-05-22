@@ -10,8 +10,7 @@ const {
 // routes
 
 router.post("/register", registerUser);
-// router.post("/verify-otp", verifyOtp);
-// router.post("/login", loginUser);
-// router.post("/logout", logoutUser);
+router.post("/verify-otp", verifyOtp);
+router.post("/login", loginUser);
 
 module.exports = router;

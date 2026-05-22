@@ -89,3 +89,35 @@ exports.loginUser = async (req, res) => {
     token: generateToke(userExist._id, userExist.role),
   });
 };
+
+// verify otp
+
+exports.verifyOtp = async (req, res) => {
+  const { email, otp, action } = req.body;
+  if (!email || !otp) {
+    return res
+      .status(400)
+      .json({ message: "Please provide all the required fields" });
+  }
+  const otpRecord = await Otp.findOne({
+    email,
+    otp,
+    action: "account_verification",
+  });
+  if (!otpRecord) {
+    return res.status(400).json({ message: "Invalid OTP" });
+  }
+  const user = await User.findOneAndUpdate({ email }, { isVerified: true });
+  if (!user) {
+    return res.status(400).json({ message: "User not found" });
+  }
+  await Otp.deleteMany({ email, otp, action: "account_verification" });
+  res.json({
+    message: "User verified successfully",
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    token: generateToke(user._id, user.role),
+  });
+};
