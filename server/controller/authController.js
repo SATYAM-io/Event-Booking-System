@@ -1,10 +1,10 @@
 const User = require("../models/User");
 const { sendOTPEmail } = require("../utils/email.js");
-const Otp = require("../models/OPT");
+const Otp = require("../models/OTP.js");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-const generateToke = (id, role) => {
+const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 };
 
@@ -86,7 +86,7 @@ exports.loginUser = async (req, res) => {
     name: userExist.name,
     email: userExist.email,
     role: userExist.role,
-    token: generateToke(userExist._id, userExist.role),
+    token: generateToken(userExist._id, userExist.role),
   });
 };
 
@@ -118,6 +118,6 @@ exports.verifyOtp = async (req, res) => {
     name: user.name,
     email: user.email,
     role: user.role,
-    token: generateToke(user._id, user.role),
+    token: generateToken(user._id, user.role),
   });
 };
